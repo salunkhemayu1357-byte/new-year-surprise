@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #fff5f8;
+  color: #914c69;
+  text-align: center;
+  overflow-x: hidden;
+}
+section {
+  min-height: 100vh;
+  padding: 55px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+h1 {
+  font-size: 36px;
+  color: #d85e91;
+}
+h2 {
+  color: #c45b87;
+}
+p {
+  line-height: 1.8;
+}
+button {
+  border: none;
+  background: #ed8db5;
+  color: white;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-size: 16px;
+  margin: 15px;
+  box-shadow: 0 5px 15px #eeb8ce;
+  cursor: pointer;
+}
+button:active {
+  transform: scale(.96);
+}
+.heart {
+  font-size: 45px;
+  animation: beat 1s infinite alternate;
+}
+@keyframes beat {
+  to { transform: scale(1.3); }
+}
+.float {
+  position: fixed;
+  bottom: -30px;
+  animation: rise 7s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+.road {
+  width: 170px;
+  height: 300px;
+  border-left: 22px dashed #ed9fc0;
+  border-right: 22px dashed #ed9fc0;
+  border-radius: 50%;
+  margin: 25px;
+  transform: rotate(-15deg);
+  box-shadow: 0 0 20px #f6bfd4;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  object-fit: cover;
+  border: 7px solid white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #e8bfd0;
+}
+.letter {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 360px;
+  box-shadow: 0 5px 20px #f0c6d6;
+  line-height: 1.9;
+}
+.small {
+  font-size: 13px;
+  color: #a66c83;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div id="hearts"></div>
+
+<section id="home">
+  <div class="heart">💗</div>
+  <p>✨ A LITTLE SURPRISE FOR YOU ✨</p>
+  <h1>Hey, You! 🌸</h1>
+  <p>I have something special for you...</p>
+  <button onclick="go('journey')">
+    Open Your Surprise 💌
+  </button>
+</section>
+
+<section id="journey">
+  <h2>Our Beautiful Journey</h2>
+  <h1>2026 💗</h1>
+  <div class="road"></div>
+  <h1>2027 ✨</h1>
+  <p>New year, new memories, same beautiful bond.</p>
+  <button onclick="go('welcome')">
+    Let's Continue 🌷
+  </button>
+</section>
+
+<section id="welcome">
+  <div class="heart">🎀</div>
+  <p>WISHING YOU...</p>
+  <h1>Happy New Year</h1>
+  <h1>2027 💗</h1>
+  <p>May your year be filled with smiles and happiness.</p>
+  <button onclick="go('memories')">
+    Our Memories 📸
+  </button>
+</section>
+
+<section id="memories">
+  <h1>Our Memories 🌸</h1>
+  <p>Some little moments worth remembering...</p>
+
+  <div class="gallery">
+    <img src="photo1.jpg" alt="Memory 1">
+    <img src="photo2.jpg" alt="Memory 2">
+    <img src="photo3.jpg" alt="Memory 3">
+    <img src="photo4.jpg" alt="Memory 4">
+  </div>
+
+  <p class="small">Every memory has a little story 💗</p>
+  <button onclick="go('letter')">
+    Read My Letter 💌
+  </button>
+</section>
+
+<section id="letter">
+  <h1>A Letter For You 💌</h1>
+  <div class="letter">
+    <h2>Dear Special Person,</h2>
+    <p>
+      Thank you for being a beautiful
+      part of my journey.
+    </p>
+    <p>
+      I hope this new year brings you
+      lots of happiness, success,
+      smiles and wonderful memories.
+    </p>
+    <p>
+      May every day bring a new reason
+      to smile. 🌷
+    </p>
+    <h3>With lots of good wishes 💗</h3>
+  </div>
+  <button onclick="go('final')">
+    One Last Surprise ✨
+  </button>
+</section>
+
+<section id="final">
+  <div class="heart">💗</div>
+  <h1>Happy New Year 2027!</h1>
+  <h2>Stay Happy Always 🌸</h2>
+  <p>Here's to a beautiful new beginning!</p>
+  <p>Made with love 💌</p>
+</section>
+
+<script>
+function go(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// Floating hearts
+const symbols = ["💗", "💕", "♡", "🌸"];
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "float";
+  heart.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 18) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 650);
+</script>
+
+</body>
+</html>
